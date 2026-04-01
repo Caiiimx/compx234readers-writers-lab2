@@ -60,7 +60,7 @@ class ReadersWritersMonitor:
                 self.condition.wait()
             # When reader starts reading: count += 1
             self.active_readers += 1
-            print(f"[MONITOR] Reader {reader_id} starts reading | Active readers: {self.active_readers}")
+            print(f"Reader {reader_id} starts reading. Active readers: {self.active_readers}")
 
     def end_read(self, reader_id: int) -> None:
         """
@@ -73,7 +73,13 @@ class ReadersWritersMonitor:
         """
         with self.condition:
             # TODO: Replace 'pass' with your logic
-            pass
+            # Reader finishes reading: count -= 1
+            self.active_readers -= 1
+            print(f"Reader {reader_id} starts reading. Active readers: {self.active_readers}")
+
+            # Last reader exits: wake all waiting threads
+            if self.active_readers == 0:
+                self.condition.notify_all()
 
     def start_write(self, writer_id: int) -> None:
         """
