@@ -55,7 +55,12 @@ class ReadersWritersMonitor:
         """
         with self.condition:
             # TODO: Replace 'pass' with your logic
-            pass
+            # Readers wait while a writer is writing
+            while self.active_writers > 0:
+                self.condition.wait()
+            # When reader starts reading: count += 1
+            self.active_readers += 1
+            print(f"[MONITOR] Reader {reader_id} starts reading | Active readers: {self.active_readers}")
 
     def end_read(self, reader_id: int) -> None:
         """
