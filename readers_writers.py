@@ -205,6 +205,7 @@ def main() -> None:
 
 
     # TODO: Print final message that simulation completed
+    print("Simulation completed.")
 
 
 if __name__ == "__main__":
