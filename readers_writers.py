@@ -116,7 +116,11 @@ class ReadersWritersMonitor:
         """
         with self.condition:
             # TODO: Replace 'pass' with your logic
-            pass
+            # Writer finishes writing, wakes all waiting threads.
+            self.active_writers = 0
+            print(f"Writer {writer_id} stops writing. Active writers: {self.active_writers}")
+            
+            self.condition.notify_all()
 
 # Donot Change this
 class Reader(threading.Thread):
